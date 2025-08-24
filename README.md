@@ -65,3 +65,24 @@ MODEL_ID = "google/gemma-2-2b-it" # Example
 ```
 
 **Note**: Some models may require authentication tokens. Add your Hugging Face token in `backend/app/infrastructure/hf_client.py` if needed.
+
+## State Management
+
+### Why Jotai for State Management?
+
+**Jotai** was chosen as the state management solution for this chat application, and here's why it's absolutely perfect for this use case:
+
+### 🚀 **Perfect for Chat Applications**
+- **Atomic State**: Each chat message, session, or setting can be managed as an independent atom
+- **Real-time Updates**: Seamless streaming updates without complex state synchronization
+- **Minimal Re-renders**: Only components that depend on specific atoms re-render
+
+### 💬 **Chat-Specific Benefits**
+- **Session Management**: Each chat session can be a separate atom with its own state
+- **Typing Indicators**: Show/hide typing states without affecting other parts of the app
+
+This architecture makes it easier to add features like:
+- Multiple chat tabs
+- Message search across sessions
+- Real-time collaboration
+- Offline message queuing
