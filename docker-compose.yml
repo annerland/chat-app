@@ -1,0 +1,42 @@
+services:
+  backend:
+    build: .
+    environment:
+      - HF_HOME=/models
+      - HF_TOKEN=${HF_TOKEN}
+    volumes:
+      - hf_cache:/models
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    networks:
+      - app-network
+    command: uvicorn app.presentation.api:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./app:/app
+      - /app/node_modules
+      - /app/.bun
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+    command: >
+      sh -c "npm install -g bun && 
+              bun install && 
+              bun run dev --host 0.0.0.0"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+volumes:
+  hf_cache:
+
+networks:
+  app-network:
+    driver: bridge
